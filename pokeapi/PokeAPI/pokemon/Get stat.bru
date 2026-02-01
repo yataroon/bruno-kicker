@@ -1,0 +1,117 @@
+meta {
+  name: Get stat
+  type: http
+  seq: 30
+}
+
+get {
+  url: {{baseUrl}}/api/v2/stat/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/stat/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "game_index": 0,
+          "is_battle_only": false,
+          "affecting_moves": {
+            "increase": [
+              {
+                "change": 0,
+                "move": {
+                  "name": "",
+                  "url": ""
+                }
+              }
+            ],
+            "decrease": [
+              {
+                "change": 0,
+                "move": {
+                  "name": "",
+                  "url": ""
+                }
+              }
+            ]
+          },
+          "affecting_natures": {
+            "increase": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "decrease": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ]
+          },
+          "characteristics": [
+            {
+              "url": ""
+            }
+          ],
+          "move_damage_class": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

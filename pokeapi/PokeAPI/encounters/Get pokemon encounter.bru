@@ -1,0 +1,93 @@
+meta {
+  name: Get pokemon encounter
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/api/v2/pokemon/:pokemon_id/encounters
+  body: none
+  auth: apikey
+}
+
+params:path {
+  pokemon_id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/pokemon/:pokemon_id/encounters
+    method: GET
+    mode: none
+    params:path: {
+      pokemon_id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        [
+          {
+            "location_area": {
+              "name": "",
+              "url": ""
+            },
+            "version_details": [
+              {
+                "encounter_details": [
+                  {
+                    "chance": 0,
+                    "condition_values": [
+                      {
+                        "name": "",
+                        "url": ""
+                      }
+                    ],
+                    "max_level": 0,
+                    "method": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "min_level": 0
+                  }
+                ],
+                "max_chance": 0,
+                "version": {
+                  "name": "",
+                  "url": ""
+                }
+              }
+            ]
+          }
+        ]
+      '''
+    }
+  }
+}

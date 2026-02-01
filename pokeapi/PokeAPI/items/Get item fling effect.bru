@@ -1,0 +1,78 @@
+meta {
+  name: Get item fling effect
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/api/v2/item-fling-effect/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/item-fling-effect/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "effect_entries": [
+            {
+              "effect": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "items": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

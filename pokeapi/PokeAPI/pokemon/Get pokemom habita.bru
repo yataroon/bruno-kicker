@@ -1,0 +1,78 @@
+meta {
+  name: Get pokemom habita
+  type: http
+  seq: 22
+}
+
+get {
+  url: {{baseUrl}}/api/v2/pokemon-habitat/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/pokemon-habitat/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "pokemon_species": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

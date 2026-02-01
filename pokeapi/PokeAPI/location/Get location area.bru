@@ -1,0 +1,124 @@
+meta {
+  name: Get location area
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v2/location-area/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/location-area/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "game_index": 0,
+          "encounter_method_rates": [
+            {
+              "encounter_method": {
+                "name": "",
+                "url": ""
+              },
+              "version_details": [
+                {
+                  "rate": 0,
+                  "version": {
+                    "name": "",
+                    "url": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "location": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "pokemon_encounters": [
+            {
+              "pokemon": {
+                "name": "",
+                "url": ""
+              },
+              "version_details": [
+                {
+                  "version": {
+                    "name": "",
+                    "url": ""
+                  },
+                  "max_chance": 0,
+                  "encounter_details": {
+                    "min_level": 0,
+                    "max_level": 0,
+                    "condition_values": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "chance": 0,
+                    "method": {
+                      "name": "",
+                      "url": ""
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

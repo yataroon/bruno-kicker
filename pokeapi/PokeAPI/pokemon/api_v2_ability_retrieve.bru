@@ -1,0 +1,115 @@
+meta {
+  name: api_v2_ability_retrieve
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/ability/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/ability/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "is_main_series": false,
+          "generation": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "effect_entries": [
+            {
+              "effect": "",
+              "short_effect": "",
+              "language": {}
+            }
+          ],
+          "effect_changes": [
+            {
+              "version_group": {
+                "name": "",
+                "url": ""
+              },
+              "effect_entries": [
+                {
+                  "effect": "",
+                  "language": {}
+                }
+              ]
+            }
+          ],
+          "flavor_text_entries": [
+            {
+              "flavor_text": "",
+              "language": {},
+              "version_group": {}
+            }
+          ],
+          "pokemon": [
+            {
+              "is_hidden": false,
+              "slot": 0,
+              "pokemon": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

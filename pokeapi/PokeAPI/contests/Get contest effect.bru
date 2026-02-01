@@ -1,0 +1,79 @@
+meta {
+  name: Get contest effect
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v2/contest-effect/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/contest-effect/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "appeal": 0,
+          "jam": 0,
+          "effect_entries": [
+            {
+              "effect": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "flavor_text_entries": [
+            {
+              "flavor_text": "",
+              "language": {}
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

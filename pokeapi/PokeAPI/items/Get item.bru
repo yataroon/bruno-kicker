@@ -1,0 +1,146 @@
+meta {
+  name: Get item
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/item/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/item/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "cost": "",
+          "fling_power": "",
+          "fling_effect": {
+            "name": "",
+            "url": ""
+          },
+          "attributes": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ],
+          "category": {
+            "name": "",
+            "url": ""
+          },
+          "effect_entries": [
+            {
+              "effect": "",
+              "short_effect": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "flavor_text_entries": [
+            {
+              "text": "",
+              "version_group": {
+                "name": "",
+                "url": ""
+              },
+              "language": {}
+            }
+          ],
+          "game_indices": [
+            {
+              "game_index": 0,
+              "generation": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "names": [
+            {
+              "name": "",
+              "language": {}
+            }
+          ],
+          "held_by_pokemon": [
+            {
+              "pokemon": {
+                "name": "",
+                "url": ""
+              },
+              "version-details": [
+                {
+                  "rarity": 0,
+                  "version": {
+                    "name": "",
+                    "url": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "sprites": {
+            "default": ""
+          },
+          "baby_trigger_for": {
+            "url": ""
+          },
+          "machines": [
+            {
+              "machine": "",
+              "version_group": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

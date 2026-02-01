@@ -1,0 +1,84 @@
+meta {
+  name: Get pokemon shape
+  type: http
+  seq: 24
+}
+
+get {
+  url: {{baseUrl}}/api/v2/pokemon-shape/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/pokemon-shape/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "awesome_names": [
+            {
+              "awesome_name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "names": [
+            {
+              "url": "",
+              "name": ""
+            }
+          ],
+          "pokemon_species": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

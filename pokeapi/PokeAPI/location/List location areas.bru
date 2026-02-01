@@ -1,0 +1,72 @@
+meta {
+  name: List location areas
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v2/location-area/
+  body: none
+  auth: apikey
+}
+
+params:query {
+  ~limit: 
+  ~offset: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/location-area/
+    method: GET
+    mode: none
+    params:query: {
+      ~limit: 
+      ~offset: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "count": 0,
+          "next": "",
+          "previous": "",
+          "results": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

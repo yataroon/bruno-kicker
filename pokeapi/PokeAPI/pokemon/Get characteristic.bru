@@ -1,0 +1,77 @@
+meta {
+  name: Get characteristic
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v2/characteristic/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/characteristic/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "gene_modulo": 0,
+          "possible_values": [],
+          "highest_stat": {
+            "name": "",
+            "url": ""
+          },
+          "descriptions": [
+            {
+              "description": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

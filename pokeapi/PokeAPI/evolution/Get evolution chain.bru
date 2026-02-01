@@ -1,0 +1,133 @@
+meta {
+  name: Get evolution chain
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/evolution-chain/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/evolution-chain/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "baby_trigger_item": {
+            "name": "",
+            "url": ""
+          },
+          "chain": {
+            "evolution_details": [],
+            "evolves_to": [
+              {
+                "evolution_details": [
+                  {
+                    "gender": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "held_item": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "item": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "known_move": "",
+                    "known_move_type": "",
+                    "location": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "min_affection": 0,
+                    "min_beauty": 0,
+                    "min_damage_taken": 0,
+                    "min_happiness": 0,
+                    "min_level": 0,
+                    "min_move_count": 0,
+                    "min_steps": 0,
+                    "needs_multiplayer": false,
+                    "needs_overworld_rain": false,
+                    "party_species": "",
+                    "party_type": "",
+                    "relative_physical_stats": "",
+                    "time_of_day": "",
+                    "trade_species": "",
+                    "trigger": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "turn_upside_down": false,
+                    "used_move": "",
+                    "region_id": {
+                      "name": "",
+                      "url": ""
+                    },
+                    "base_form_id": {
+                      "name": "",
+                      "url": ""
+                    }
+                  }
+                ],
+                "is_baby": false,
+                "species": {
+                  "name": "",
+                  "url": ""
+                }
+              }
+            ],
+            "is_baby": false,
+            "species": {
+              "name": "",
+              "url": ""
+            }
+          }
+        }
+      '''
+    }
+  }
+}

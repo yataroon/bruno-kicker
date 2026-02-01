@@ -1,0 +1,171 @@
+meta {
+  name: Get pokemon species
+  type: http
+  seq: 26
+}
+
+get {
+  url: {{baseUrl}}/api/v2/pokemon-species/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/pokemon-species/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "order": "",
+          "gender_rate": "",
+          "capture_rate": "",
+          "base_happiness": "",
+          "is_baby": false,
+          "is_legendary": false,
+          "is_mythical": false,
+          "hatch_counter": "",
+          "has_gender_differences": false,
+          "forms_switchable": false,
+          "growth_rate": {
+            "name": "",
+            "url": ""
+          },
+          "pokedex_numbers": [
+            {
+              "entry_number": 0,
+              "pokedex": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "egg_groups": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ],
+          "color": {
+            "name": "",
+            "url": ""
+          },
+          "shape": {
+            "name": "",
+            "url": ""
+          },
+          "evolves_from_species": {
+            "name": "",
+            "url": ""
+          },
+          "evolution_chain": {
+            "url": ""
+          },
+          "habitat": {
+            "name": "",
+            "url": ""
+          },
+          "generation": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "language": {
+                "name": "",
+                "url": ""
+              },
+              "name": ""
+            }
+          ],
+          "pal_park_encounters": [
+            {
+              "area": {
+                "name": "",
+                "url": ""
+              },
+              "base_score": 0,
+              "rate": 0
+            }
+          ],
+          "form_descriptions": [
+            {
+              "description": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "flavor_text_entries": [
+            {
+              "flavor_text": "",
+              "language": {},
+              "version": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "genera": [
+            {
+              "genus": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "varieties": [
+            {
+              "is_default": false,
+              "pokemon": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

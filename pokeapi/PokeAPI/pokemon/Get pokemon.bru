@@ -1,0 +1,197 @@
+meta {
+  name: Get pokemon
+  type: http
+  seq: 16
+}
+
+get {
+  url: {{baseUrl}}/api/v2/pokemon/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/pokemon/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "base_experience": "",
+          "height": "",
+          "is_default": false,
+          "order": "",
+          "weight": "",
+          "abilities": [
+            {
+              "ability": {
+                "name": "",
+                "url": ""
+              },
+              "is_hidden": false,
+              "slot": 0
+            }
+          ],
+          "past_abilities": [
+            {
+              "abilities": [
+                {
+                  "ability": {
+                    "name": "",
+                    "url": ""
+                  },
+                  "is_hidden": false,
+                  "slot": 0
+                }
+              ],
+              "generation": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "forms": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ],
+          "game_indices": [
+            {
+              "game_index": 0,
+              "version": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "held_items": [
+            {
+              "item": {
+                "name": "",
+                "url": ""
+              },
+              "version_details": [
+                {
+                  "rarity": 0,
+                  "version": {
+                    "name": "",
+                    "url": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "location_area_encounters": "",
+          "moves": [
+            {
+              "move": {
+                "name": "",
+                "url": ""
+              },
+              "version_group_details": [
+                {
+                  "level_learned_at": 0,
+                  "move_learn_method": {
+                    "name": "",
+                    "url": ""
+                  },
+                  "version_group": {
+                    "name": "",
+                    "url": ""
+                  }
+                }
+              ]
+            }
+          ],
+          "species": {
+            "name": "",
+            "url": ""
+          },
+          "sprites": {
+            "front_default": ""
+          },
+          "cries": {
+            "latest": "",
+            "legacy": ""
+          },
+          "stats": [
+            {
+              "base_stat": 0,
+              "effort": 0,
+              "stat": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "types": [
+            {
+              "slot": 0,
+              "type": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "past_types": [
+            {
+              "generation": {
+                "name": "",
+                "url": ""
+              },
+              "types": [
+                {
+                  "slot": 0,
+                  "type": {
+                    "name": "",
+                    "url": ""
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

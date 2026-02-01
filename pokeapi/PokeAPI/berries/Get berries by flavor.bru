@@ -1,0 +1,85 @@
+meta {
+  name: Get berries by flavor
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/v2/berry-flavor/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/berry-flavor/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "berries": [
+            {
+              "potency": 0,
+              "berry": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "contest_type": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

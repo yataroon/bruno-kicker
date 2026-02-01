@@ -1,0 +1,186 @@
+meta {
+  name: Get types
+  type: http
+  seq: 32
+}
+
+get {
+  url: {{baseUrl}}/api/v2/type/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/type/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "damage_relations": {
+            "no_damage_to": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "half_damage_to": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "double_damage_to": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "no_damage_from": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "half_damage_from": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ],
+            "double_damage_from": [
+              {
+                "name": "",
+                "url": ""
+              }
+            ]
+          },
+          "past_damage_relations": [
+            {
+              "generation": {
+                "name": "",
+                "url": ""
+              },
+              "damage_relations": {
+                "no_damage_to": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ],
+                "half_damage_to": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ],
+                "double_damage_to": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ],
+                "no_damage_from": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ],
+                "half_damage_from": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ],
+                "double_damage_from": [
+                  {
+                    "name": "",
+                    "url": ""
+                  }
+                ]
+              }
+            }
+          ],
+          "game_indices": [
+            {
+              "game_index": 0,
+              "generation": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "generation": {},
+          "move_damage_class": {
+            "name": "",
+            "url": ""
+          },
+          "names": [
+            {
+              "name": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "pokemon": [
+            {
+              "slot": 0,
+              "pokemon": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "moves": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ],
+          "sprites": {}
+        }
+      '''
+    }
+  }
+}

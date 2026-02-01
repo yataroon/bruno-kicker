@@ -1,0 +1,84 @@
+meta {
+  name: Get move damage class
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/v2/move-damage-class/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/move-damage-class/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "descriptions": [
+            {
+              "description": "",
+              "language": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "moves": [
+            {
+              "name": "",
+              "url": ""
+            }
+          ],
+          "names": [
+            {
+              "name": "",
+              "language": {}
+            }
+          ]
+        }
+      '''
+    }
+  }
+}

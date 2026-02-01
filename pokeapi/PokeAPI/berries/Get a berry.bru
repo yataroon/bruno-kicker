@@ -1,0 +1,90 @@
+meta {
+  name: Get a berry
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v2/berry/:id/
+  body: none
+  auth: apikey
+}
+
+params:path {
+  id: 
+}
+
+headers {
+  sessionid: {{apiKey}}
+}
+
+auth:apikey {
+  key: sessionid
+  value: {{apiKey}}
+  placement: header
+}
+
+example {
+  name: 200 Response
+  
+  request: {
+    url: {{baseUrl}}/api/v2/berry/:id/
+    method: GET
+    mode: none
+    params:path: {
+      id: 
+    }
+  
+    headers: {
+      sessionid: {{apiKey}}
+    }
+  }
+  
+  response: {
+    headers: {
+      Content-Type: application/json
+    }
+  
+    status: {
+      code: 200
+      text: OK
+    }
+  
+    body: {
+      type: json
+      content: '''
+        {
+          "id": 0,
+          "name": "",
+          "growth_time": 0,
+          "max_harvest": 0,
+          "natural_gift_power": 0,
+          "size": 0,
+          "smoothness": 0,
+          "soil_dryness": 0,
+          "firmness": {
+            "name": "",
+            "url": ""
+          },
+          "flavors": [
+            {
+              "potency": 0,
+              "flavor": {
+                "name": "",
+                "url": ""
+              }
+            }
+          ],
+          "item": {
+            "name": "",
+            "url": ""
+          },
+          "natural_gift_type": {
+            "name": "",
+            "url": ""
+          }
+        }
+      '''
+    }
+  }
+}
