@@ -10,6 +10,16 @@ pub struct BruRequest {
     pub file_path: String,
 }
 
+/// 指定ディレクトリ内の`.bru`ファイルを読み取り、リクエスト定義の一覧を返す。
+///
+/// # Arguments
+/// * `collection_path` - Brunoコレクションのサブフォルダパス（例: `pokemon`）
+///
+/// # Returns
+/// パース済みの[`BruRequest`]のリスト（名前順ソート済み）
+///
+/// # Errors
+/// ディレクトリが存在しない場合、またはファイル読み取りに失敗した場合
 #[tauri::command]
 pub fn list_bru_requests(collection_path: String) -> Result<Vec<BruRequest>, String> {
     let dir = PathBuf::from(&collection_path);
@@ -43,6 +53,13 @@ pub fn list_bru_requests(collection_path: String) -> Result<Vec<BruRequest>, Str
     Ok(requests)
 }
 
+/// コレクションの`environments/`配下から利用可能な環境名の一覧を返す。
+///
+/// # Arguments
+/// * `collection_path` - Brunoコレクションのサブフォルダパス
+///
+/// # Returns
+/// 環境名（`.bru`ファイルの拡張子を除いたファイル名）のリスト（ソート済み）
 #[tauri::command]
 pub fn list_environments(collection_path: String) -> Result<Vec<String>, String> {
     let dir = PathBuf::from(&collection_path);
@@ -66,6 +83,10 @@ pub fn list_environments(collection_path: String) -> Result<Vec<String>, String>
     Ok(envs)
 }
 
+/// テンプレート用の挨拶コマンド。名前を受け取り挨拶メッセージを返す。
+///
+/// # Arguments
+/// * `name` - 挨拶対象の名前
 #[tauri::command]
 pub fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
