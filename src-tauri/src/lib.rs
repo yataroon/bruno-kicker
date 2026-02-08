@@ -86,6 +86,30 @@ fn list_bru_requests(collection_path: String) -> Result<Vec<BruRequest>, String>
     Ok(requests)
 }
 
+
+#[tauri::command]
+fn list_environments(collection_path: String) -> Result<Vec<String>, String> {
+    let dir = PathBuf::from(&collection_path);
+    let env_dir = dir.parent().unwrap_or(&dir).join("environments");
+    if !env_dir.is_dir() {
+        return Ok(Vec::new());
+    }
+
+    let mut envs = Vec::new();
+    let entries = fs::read_dir(&env_dir).map_err(|e| e.to_string())?;
+    for entry in entries {
+        let entry = entry.map_err(|e| e.to_string())?;
+        let path = entry.path();
+        if path.extension().and_then(|e| e.to_str()) == Some("bru") {
+            if let Some(stem) = path.file_stem().and_then(|s| s.to_str()) {
+                envs.push(stem.to_string());
+            }
+        }
+    }
+    envs.sort();
+    Ok(envs)
+}
+
 #[tauri::command]
 fn greet(name: &str) -> String {
     format!("Hello, {}! You've been greeted from Rust!", name)
@@ -95,7 +119,7 @@ fn greet(name: &str) -> String {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet, list_bru_requests])
+        .invoke_handler(tauri::generate_handler![greet, list_bru_requests, list_environments])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

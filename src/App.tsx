@@ -7,6 +7,7 @@ import {
   Container,
   Group,
   Modal,
+  Select,
   Table,
   Tabs,
   TextInput,
@@ -28,6 +29,8 @@ function App() {
   const [collectionPath, setCollectionPath] = useState(
     "../pokeapi/PokeAPI/pokemon",
   );
+  const [environments, setEnvironments] = useState<string[]>([]);
+  const [selectedEnv, setSelectedEnv] = useState<string | null>(null);
   const [settingsOpened, { open: openSettings, close: closeSettings }] =
     useDisclosure(false);
 
@@ -37,6 +40,15 @@ function App() {
     })
       .then(setRequests)
       .catch((e) => setError(String(e)));
+
+    invoke<string[]>("list_environments", {
+      collectionPath,
+    }).then((envs) => {
+      setEnvironments(envs);
+      if (envs.length > 0 && !selectedEnv) {
+        setSelectedEnv(envs[0]);
+      }
+    });
   }, [collectionPath]);
 
   return (
@@ -60,6 +72,13 @@ function App() {
           label="Collection Path"
           value={collectionPath}
           onChange={(e) => setCollectionPath(e.currentTarget.value)}
+          mb="md"
+        />
+        <Select
+          label="Environment"
+          data={environments}
+          value={selectedEnv}
+          onChange={setSelectedEnv}
         />
       </Modal>
       {error && (
