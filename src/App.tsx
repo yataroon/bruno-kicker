@@ -3,28 +3,19 @@ import { invoke } from "@tauri-apps/api/core";
 import {
   ActionIcon,
   Alert,
-  Badge,
   Container,
   Group,
   Modal,
   Select,
-  Table,
   Tabs,
   TextInput,
   Title,
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconAdjustments } from "@tabler/icons-react";
-
-interface BruRequest {
-  name: string;
-  method: string;
-  url: string;
-  file_path: string;
-}
+import Pokemon from "./Pokemon";
 
 function App() {
-  const [requests, setRequests] = useState<BruRequest[]>([]);
   const [error, setError] = useState("");
   const [collectionPath, setCollectionPath] = useState(
     "../pokeapi/PokeAPI/pokemon",
@@ -35,20 +26,16 @@ function App() {
     useDisclosure(false);
 
   useEffect(() => {
-    invoke<BruRequest[]>("list_bru_requests", {
-      collectionPath,
-    })
-      .then(setRequests)
-      .catch((e) => setError(String(e)));
-
     invoke<string[]>("list_environments", {
       collectionPath,
-    }).then((envs) => {
-      setEnvironments(envs);
-      if (envs.length > 0 && !selectedEnv) {
-        setSelectedEnv(envs[0]);
-      }
-    });
+    })
+      .then((envs) => {
+        setEnvironments(envs);
+        if (envs.length > 0 && !selectedEnv) {
+          setSelectedEnv(envs[0]);
+        }
+      })
+      .catch((e) => setError(String(e)));
   }, [collectionPath]);
 
   return (
@@ -91,28 +78,7 @@ function App() {
           <Tabs.Tab value="pokemon">Pokemon</Tabs.Tab>
         </Tabs.List>
         <Tabs.Panel value="pokemon" pt="md">
-          <Table striped highlightOnHover>
-            <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Method</Table.Th>
-                <Table.Th>Name</Table.Th>
-                <Table.Th>URL</Table.Th>
-              </Table.Tr>
-            </Table.Thead>
-            <Table.Tbody>
-              {requests.map((req) => (
-                <Table.Tr key={req.file_path}>
-                  <Table.Td>
-                    <Badge color="blue" variant="light">
-                      {req.method}
-                    </Badge>
-                  </Table.Td>
-                  <Table.Td>{req.name}</Table.Td>
-                  <Table.Td>{req.url}</Table.Td>
-                </Table.Tr>
-              ))}
-            </Table.Tbody>
-          </Table>
+          <Pokemon collectionPath={collectionPath} />
         </Tabs.Panel>
       </Tabs>
     </Container>
