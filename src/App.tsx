@@ -1,6 +1,19 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import { Alert, Badge, Container, Table, Tabs, Title } from "@mantine/core";
+import {
+  ActionIcon,
+  Alert,
+  Badge,
+  Container,
+  Group,
+  Modal,
+  Table,
+  Tabs,
+  TextInput,
+  Title,
+} from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { IconAdjustments } from "@tabler/icons-react";
 
 interface BruRequest {
   name: string;
@@ -12,20 +25,43 @@ interface BruRequest {
 function App() {
   const [requests, setRequests] = useState<BruRequest[]>([]);
   const [error, setError] = useState("");
+  const [collectionPath, setCollectionPath] = useState(
+    "../pokeapi/PokeAPI/pokemon",
+  );
+  const [settingsOpened, { open: openSettings, close: closeSettings }] =
+    useDisclosure(false);
 
   useEffect(() => {
     invoke<BruRequest[]>("list_bru_requests", {
-      collectionPath: "../pokeapi/PokeAPI/pokemon",
+      collectionPath,
     })
       .then(setRequests)
       .catch((e) => setError(String(e)));
-  }, []);
+  }, [collectionPath]);
 
   return (
     <Container fluid p="md">
-      <Title order={1} mb="md">
-        Bruno Kicker
-      </Title>
+      <Group justify="space-between" mb="md">
+        <Title order={1}>Bruno Kicker</Title>
+        <ActionIcon
+          variant="filled"
+          size="lg"
+          aria-label="Settings"
+          onClick={openSettings}
+        >
+          <IconAdjustments
+            style={{ width: "70%", height: "70%" }}
+            stroke={1.5}
+          />
+        </ActionIcon>
+      </Group>
+      <Modal opened={settingsOpened} onClose={closeSettings} title="Settings">
+        <TextInput
+          label="Collection Path"
+          value={collectionPath}
+          onChange={(e) => setCollectionPath(e.currentTarget.value)}
+        />
+      </Modal>
       {error && (
         <Alert color="red" mb="md">
           {error}
