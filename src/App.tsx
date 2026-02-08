@@ -13,7 +13,7 @@ import {
 } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { IconAdjustments } from "@tabler/icons-react";
-import Pokemon from "./Pokemon";
+import Pokemon from "./tabs/Pokemon";
 
 function App() {
   const [error, setError] = useState("");
