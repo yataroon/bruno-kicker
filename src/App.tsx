@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
-import "./App.css";
+import { Alert, Badge, Container, Table, Title } from "@mantine/core";
 
 interface BruRequest {
   name: string;
@@ -22,28 +22,38 @@ function App() {
   }, []);
 
   return (
-    <main className="container">
-      <h1>Bruno Kicker</h1>
-      {error && <p style={{ color: "red" }}>{error}</p>}
-      <table>
-        <thead>
-          <tr>
-            <th>Method</th>
-            <th>Name</th>
-            <th>URL</th>
-          </tr>
-        </thead>
-        <tbody>
+    <Container fluid p="md">
+      <Title order={1} mb="md">
+        Bruno Kicker
+      </Title>
+      {error && (
+        <Alert color="red" mb="md">
+          {error}
+        </Alert>
+      )}
+      <Table striped highlightOnHover>
+        <Table.Thead>
+          <Table.Tr>
+            <Table.Th>Method</Table.Th>
+            <Table.Th>Name</Table.Th>
+            <Table.Th>URL</Table.Th>
+          </Table.Tr>
+        </Table.Thead>
+        <Table.Tbody>
           {requests.map((req) => (
-            <tr key={req.file_path}>
-              <td>{req.method}</td>
-              <td>{req.name}</td>
-              <td>{req.url}</td>
-            </tr>
+            <Table.Tr key={req.file_path}>
+              <Table.Td>
+                <Badge color="blue" variant="light">
+                  {req.method}
+                </Badge>
+              </Table.Td>
+              <Table.Td>{req.name}</Table.Td>
+              <Table.Td>{req.url}</Table.Td>
+            </Table.Tr>
           ))}
-        </tbody>
-      </table>
-    </main>
+        </Table.Tbody>
+      </Table>
+    </Container>
   );
 }
 
